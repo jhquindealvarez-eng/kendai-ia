@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, ChangeEvent } from 'react';
 import ReactMarkdown from 'react-markdown';
-
+import EmailAuthCard from '@/components/EmailAuthCard';
 type Lang = 'es' | 'en' | 'pt';
 type KendaiMode = 'general' | 'coder' | 'writer' | 'tutor' | 'image';
 
@@ -219,6 +219,7 @@ export default function KendaiHome() {
   const [mode, setMode] = useState<KendaiMode>('general');
   const [useSearch, setUseSearch] = useState<boolean>(false);
   const [isRecording, setIsRecording] = useState<boolean>(false);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeId, setActiveId] = useState<string>('');
   const [messages, setMessages] = useState<Message[]>([]);
@@ -256,6 +257,21 @@ export default function KendaiHome() {
       </main>
     );
   }
+  if (!isAuthenticated) {
+  return (
+    <main className="min-h-screen flex flex-col items-center justify-center gap-4 bg-slate-950 text-white px-4 py-12">
+      <EmailAuthCard />
+      <button
+        type="button"
+        onClick={() => setIsAuthenticated(true)}
+        className="text-xs text-slate-300 underline hover:text-white cursor-pointer"
+      >
+        Entrar al chat de Kendai
+      </button>
+      <p className="text-xs text-slate-400">{UI_TEXT[lang].createdBy}</p>
+    </main>
+  );
+}
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
 
   useEffect(() => {
