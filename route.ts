@@ -80,6 +80,12 @@ async function getAvailableGeminiModels(): Promise<string[]> {
 
 export async function POST(req: Request) {
   try {
+    if (process.env.MAINTENANCE_MODE === 'true') {
+      return new Response(
+        'Kendai está en mantenimiento por mejoras. Vuelve a intentarlo en unos minutos.',
+        { status: 503 }
+      );
+    }
     const {
       messages,
       mode = 'general',
