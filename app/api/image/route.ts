@@ -13,9 +13,30 @@ export async function POST(req: NextRequest) {
     }
 
     const encodedPrompt = encodeURIComponent(prompt);
-    const imageUrl = `https://gen.pollinations.ai/image/${encodedPrompt}`;
+    const sourceUrl = `https://gen.pollinations.ai/image/${encodedPrompt}`;
 
-    return NextResponse.json({ imageUrl, prompt });
+    const imgResponse = await fetch(sourceUrl, {
+      cache: 'no-store',
+    });
+
+    const contentType = imgResponse.headers.get('content-type') || '';
+
+    if (!imgResponse.ok || !contentType.startsWith('image/')) {
+      return NextResponse.json(
+        { error: 'No se pudo obtener una imagen válida del proveedor gratuito.' },
+        { status: 502 }
+      );
+    }
+
+    const arrayBuffer = await imgResponse.arrayBuffer();
+    const base64 = Buffer.from(arrayBuffer).toString('base64');
+    const imageUrl = `data:${contentType};base64,${base64}`;
+
+    return NextResponse.json({
+      imageUrl,
+      prompt,
+      reply: `¡Aquí tienes tu imagen generada con Kendai para: "${prompt}"!`,
+    });
   } catch (err) {
     console.error('Error en /api/image:', err);
     return NextResponse.json(
