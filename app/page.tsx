@@ -307,13 +307,7 @@ if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center gap-4 bg-slate-950 text-white px-4 py-12">
         <EmailAuthCard />
-        <button
-          type="button"
-          onClick={onClick={handleAuthSuccess}
-          className="text-xs text-slate-300 underline hover:text-white cursor-pointer"
-        >
-          Entrar al chat de Kendai
-        </button>
+      
         <p className="text-xs text-slate-400">{UI_TEXT[lang].createdBy}</p>
       </main>
     );
