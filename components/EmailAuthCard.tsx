@@ -84,6 +84,11 @@ window.location.reload();
 
   return (
     <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/95 p-6 text-slate-100 shadow-2xl">
+      <div className="mb-4 text-center">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-wide text-white">
+            KENDAI AI
+          </h1>
+        </div>
       <div className="mb-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-indigo-400">
           Kendai · Acceso por correo
