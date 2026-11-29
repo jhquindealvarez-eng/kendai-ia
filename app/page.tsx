@@ -749,18 +749,20 @@ if (mode === 'image') {
             ))}
           </div>
 
-         <div className="px-2 space-y-0.5">
-        <div className="text-xs font-medium text-neutral-600">
-          {t.createdBy}
+       <div className="p-3 space-y-0.5">
+          <div className="text-xs font-medium text-neutral-400">
+            {t.createdBy}
+          </div>
+          <div className="text-[11px] text-neutral-400">
+            Kendai AI · Global Edition
+          </div>
         </div>
-        <div className="text-[11px] text-neutral-400">
-          Kendai AI • Global Edition
-       </div>
       </div>
     </aside>
 
-      {/* Área central de chat */}
-      <main className="flex-1 flex flex-col relative bg-white min-w-0">
+    {/* Área central de chat */}
+
+    <main className="flex-1 flex flex-col relative bg-white min-w-0">
         <header className="flex items-center justify-between px-6 py-4 border-b border-neutral-100 md:border-none">
           <div className="flex items-center gap-2">
             <span className="text-xl font-semibold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
