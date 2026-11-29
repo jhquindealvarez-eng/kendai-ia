@@ -317,8 +317,8 @@ export default function KendaiHome() {
         <p className="text-xs text-slate-400">{UI_TEXT[lang].createdBy}</p>
       </main>
     );
-  }
-  }
+ }
+
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
