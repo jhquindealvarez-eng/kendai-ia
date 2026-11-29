@@ -230,7 +230,7 @@ export default function KendaiHome() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeId, setActiveId] = useState<string>('');
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [selectedFile, setSelectedFile] = useState<FileAttachment | null>(null);
   const [loading, setLoading] = useState(false);
@@ -862,17 +862,25 @@ export default function KendaiHome() {
                         </div>
                       ))}
                     {msg.imageUrl && (
-                      <img
-                        src={msg.imageUrl}
-                        alt={msg.text}
-                        className="max-h-96 rounded-xl border border-neutral-200 object-contain"
-                      />
-                    )}
-                    {msg.role === 'assistant' ? (
-                      <div className="space-y-2">
-                        <div className="prose max-w-none prose-p:my-1.5 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-neutral-950 prose-code:bg-neutral-100 prose-code:text-neutral-900 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-pre:bg-neutral-900 prose-pre:text-neutral-100 prose-pre:p-3 prose-pre:rounded-xl prose-pre:overflow-x-auto">
-                          <ReactMarkdown>{msg.text}</ReactMarkdown>
-                        </div>
+        <div className="my-2 space-y-2">
+          <img
+            src={msg.imageUrl}
+            alt={msg.text || 'Imagen generada por Kendai'}
+            className="w-full max-w-lg rounded-2xl border border-neutral-200 object-cover shadow-sm"
+          />
+          <p className="text-sm text-neutral-700">
+            ¡Aquí tienes tu imagen generada con Kendai!
+          </p>
+        </div>
+      )}
+
+      {msg.role === 'assistant' && !msg.imageUrl && (
+        <div className="space-y-2">
+          <div className="prose max-w-none prose-p:my-1.5 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-neutral-950 prose-code:bg-neutral-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-neutral-900">
+            <ReactMarkdown>{msg.text}</ReactMarkdown>
+          </div>
+        </div>
+      )}
 
                         {msg.text && (
                           <div className="pt-1 flex flex-wrap items-center gap-3">
