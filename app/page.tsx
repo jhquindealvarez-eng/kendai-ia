@@ -755,12 +755,11 @@ if (mode === 'image') {
         </div>
         <div className="text-[11px] text-neutral-400">
           Kendai AI • Global Edition
-        </div>
+       </div>
       </div>
     </aside>
 
       {/* Área central de chat */}
-      <main className="flex-1 flex flex-col relative bg-white min-w-0">
       <main className="flex-1 flex flex-col relative bg-white min-w-0">
         <header className="flex items-center justify-between px-6 py-4 border-b border-neutral-100 md:border-none">
           <div className="flex items-center gap-2">
