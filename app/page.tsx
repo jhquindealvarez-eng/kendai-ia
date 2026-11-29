@@ -304,14 +304,21 @@ if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
     );
   }
 
-  if (!isAuthenticated) {
+ if (!isAuthenticated) {
     return (
-      <main className="min-h-screen flex flex-col items-center justify-center gap-4 bg-slate-950 text-white px-4 py-12">
+      <main className="min-h-screen flex flex-col items-center justify-center gap-5 bg-slate-950 text-white px-4 py-10">
+        <img
+          src="/icon-512.png"
+          alt="Kendai AI"
+          className="h-32 w-32 sm:h-44 sm:w-44 object-contain drop-shadow-[0_0_28px_rgba(99,102,241,0.5)]"
+        />
+
         <EmailAuthCard />
-      
+
         <p className="text-xs text-slate-400">{UI_TEXT[lang].createdBy}</p>
       </main>
     );
+  }
   }
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
