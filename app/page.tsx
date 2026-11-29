@@ -903,15 +903,9 @@ export default function KendaiHome() {
                               ◫ {t.openCanvas}
                             </button>
                           </div>
-                        )}
-                      </div>
-                    ) : (
-                      <div>{msg.text}</div>
-                    )}
-                  </div>
-                </div>
-              ))
-            )}
+                       </div>
+        </div>
+      ))}
 
             {loading && (
               <div className="flex gap-3 items-center">
