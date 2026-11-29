@@ -749,16 +749,15 @@ if (mode === 'image') {
             ))}
           </div>
 
-          <div className="px-2 space-y-0.5">
-            <div className="text-xs font-medium text-neutral-600">
-              {t.createdBy}
-            </div>
-            <div className="text-[11px] text-neutral-400">
-              Kendai AI • Global Edition
-            </div>
-          </div>
+         <div className="px-2 space-y-0.5">
+        <div className="text-xs font-medium text-neutral-600">
+          {t.createdBy}
         </div>
-      </aside>
+        <div className="text-[11px] text-neutral-400">
+          Kendai AI • Global Edition
+        </div>
+      </div>
+    </aside>
 
       {/* Área central de chat */}
       <main className="flex-1 flex flex-col relative bg-white min-w-0">
