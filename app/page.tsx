@@ -602,7 +602,7 @@ try {
   throw new Error(
     rawText.trim().startsWith('<!DOCTYPE') || rawText.trim().startsWith('<html')
       ? 'El servidor devolvió una página HTML en lugar de JSON al generar la imagen.'
-      : `Respuesta inválida del servidor: ${rawText.slice(0, 120)}`
+     : `Respuesta inválida del servidor: ${rawText.slice(0, 120)}`
   );
 }
 
@@ -612,7 +612,7 @@ if (!res.ok || data.error || !data.imageUrl) {
 
           const assistantMessage: Message = {
             role: 'assistant',
-            text: `Imagen generada para: "${textToSend}"`,
+           text: `Imagen generada para: "${textToSend}"`,
             imageUrl: data.imageUrl,
           };
 
