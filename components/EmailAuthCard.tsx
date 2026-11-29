@@ -73,6 +73,8 @@ export default function EmailAuthCard() {
             : "¡Bienvenido de nuevo a Kendai!")
       );
       setPassword("");
+      localStorage.setItem('kendai_auth_v1', 'true');
+window.location.reload();
     } catch {
       setErrorMessage("Ocurrió un error de conexión. Intenta nuevamente.");
     } finally {
