@@ -593,11 +593,22 @@ export default function KendaiHome() {
             body: JSON.stringify({ prompt: textToSend }),
           });
 
-          const data = await res.json();
+          const rawText = await res.text();
+let data: { imageUrl?: string; error?: string } = {};
 
-          if (!res.ok || data.error) {
-            throw new Error(data.error || 'Error al generar la imagen');
-          }
+try {
+  data = rawText ? JSON.parse(rawText) : {};
+} catch {
+  throw new Error(
+    rawText.trim().startsWith('<!DOCTYPE') || rawText.trim().startsWith('<html')
+      ? 'El servidor devolvió una página HTML en lugar de JSON al generar la imagen.'
+      : `Respuesta inválida del servidor: ${rawText.slice(0, 120)}`
+  );
+}
+
+if (!res.ok || data.error || !data.imageUrl) {
+  throw new Error(data.error || 'Error al generar la imagen');
+}
 
           const assistantMessage: Message = {
             role: 'assistant',
