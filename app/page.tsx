@@ -246,7 +246,10 @@ export default function KendaiHome() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
-
+const handleAuthSuccess = () => {
+    localStorage.setItem('kendai_auth_v1', 'true');
+    setIsAuthenticated(true);
+  };
   useEffect(() => {
     const browserLang = navigator.language.slice(0, 2).toLowerCase();
     if (browserLang === 'en' || browserLang === 'pt' || browserLang === 'es') {
@@ -277,6 +280,10 @@ export default function KendaiHome() {
       }
     }
     setActiveId(Date.now().toString());
+    const savedAuth = localStorage.getItem('kendai_auth_v1');
+    if (savedAuth === 'true') {
+      setIsAuthenticated(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -302,7 +309,7 @@ if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
         <EmailAuthCard />
         <button
           type="button"
-          onClick={() => setIsAuthenticated(true)}
+          onClick={onClick={handleAuthSuccess}
           className="text-xs text-slate-300 underline hover:text-white cursor-pointer"
         >
           Entrar al chat de Kendai
