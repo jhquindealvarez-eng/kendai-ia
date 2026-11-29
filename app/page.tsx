@@ -244,34 +244,7 @@ export default function KendaiHome() {
   const [canvasTab, setCanvasTab] = useState<'edit' | 'preview'>('preview');
 
   const bottomRef = useRef<HTMLDivElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
-    return (
-      <main className="min-h-screen flex items-center justify-center bg-neutral-950 text-white p-6">
-        <div className="max-w-md w-full rounded-2xl border border-neutral-800 bg-neutral-900 p-8 text-center space-y-4">
-          <p className="text-xs uppercase tracking-widest text-amber-400">Kendai · Estado del sistema</p>
-          <h1 className="text-2xl font-semibold">Plataforma en mantenimiento</h1>
-          <p className="text-sm text-neutral-300">
-            Estamos realizando mejoras en Kendai. Vuelve a intentarlo en unos minutos.
-          </p>
-        </div>
-      </main>
-    );
-  }
-  if (!isAuthenticated) {
-  return (
-    <main className="min-h-screen flex flex-col items-center justify-center gap-4 bg-slate-950 text-white px-4 py-12">
-      <EmailAuthCard />
-      <button
-        type="button"
-        onClick={() => setIsAuthenticated(true)}
-        className="text-xs text-slate-300 underline hover:text-white cursor-pointer"
-      >
-        Entrar al chat de Kendai
-      </button>
-      <p className="text-xs text-slate-400">{UI_TEXT[lang].createdBy}</p>
-    </main>
-  );
-}
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
 
   useEffect(() => {
@@ -309,7 +282,35 @@ export default function KendaiHome() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
+if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-neutral-950 text-white p-6">
+        <div className="max-w-md w-full rounded-2xl border border-neutral-800 bg-neutral-900 p-8 text-center space-y-4">
+          <p className="text-xs uppercase tracking-widest text-amber-400">Kendai · Estado del sistema</p>
+          <h1 className="text-2xl font-semibold">Plataforma en mantenimiento</h1>
+          <p className="text-sm text-neutral-300">
+            Estamos realizando mejoras en Kendai. Vuelve a intentarlo en unos minutos.
+          </p>
+        </div>
+      </main>
+    );
+  }
 
+  if (!isAuthenticated) {
+    return (
+      <main className="min-h-screen flex flex-col items-center justify-center gap-4 bg-slate-950 text-white px-4 py-12">
+        <EmailAuthCard />
+        <button
+          type="button"
+          onClick={() => setIsAuthenticated(true)}
+          className="text-xs text-slate-300 underline hover:text-white cursor-pointer"
+        >
+          Entrar al chat de Kendai
+        </button>
+        <p className="text-xs text-slate-400">{UI_TEXT[lang].createdBy}</p>
+      </main>
+    );
+  }
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
     localStorage.setItem('kendai_user_profile_v1', JSON.stringify(userProfile));
