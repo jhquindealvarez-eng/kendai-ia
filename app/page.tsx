@@ -893,31 +893,31 @@ if (!res.ok || data.error || !data.imageUrl) {
         </div>
       )}
 
-                        {msg.text && (
-                          <div className="pt-1 flex flex-wrap items-center gap-3">
-                            <button
-                              onClick={() => handleCopy(msg.text, i)}
-                              className="text-[11px] text-neutral-400 hover:text-neutral-700 transition cursor-pointer"
-                            >
-                              {copiedIndex === i ? `✓ ${t.copied}` : t.copy}
-                            </button>
-                            <button
-                              onClick={() => handleSpeak(msg.text, i)}
-                              className="text-[11px] text-neutral-400 hover:text-neutral-700 transition cursor-pointer"
-                            >
-                              {speakingIndex === i ? `⏹ ${t.stop}` : `🔊 ${t.listen}`}
-                            </button>
-                            <button
-                              onClick={() => handleOpenCanvas(msg.text)}
-                              className="text-[11px] text-blue-600 hover:text-blue-800 font-medium transition cursor-pointer"
-                            >
-                              ◫ {t.openCanvas}
-                            </button>
-                          </div>
-                       </div>
-        </div>
-      ))}
-
+                {msg.text && (
+                <div className="pt-1 flex flex-wrap items-center gap-3">
+                  <button
+                    onClick={() => handleCopy(msg.text, i)}
+                    className="text-[11px] text-neutral-400 hover:text-neutral-700 transition cursor-pointer"
+                  >
+                    {copiedIndex === i ? `✓ ${t.copied}` : t.copy}
+                  </button>
+                  <button
+                    onClick={() => handleSpeak(msg.text, i)}
+                    className="text-[11px] text-neutral-400 hover:text-neutral-700 transition cursor-pointer"
+                  >
+                    {speakingIndex === i ? `■ ${t.stop}` : `🔊 ${t.listen}`}
+                  </button>
+                  <button
+                    onClick={() => handleOpenCanvas(msg.text)}
+                    className="text-[11px] text-blue-600 hover:text-blue-800 font-medium transition cursor-pointer"
+                  >
+                    📝 {t.openCanvas}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
             {loading && (
               <div className="flex gap-3 items-center">
                 <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-tr from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">
