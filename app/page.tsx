@@ -1173,10 +1173,7 @@ export default function KendaiHome() {
         </div>
       </form>
     </div>
- </div>
-    </div>
-      )}
-    </div>
-  );
-}
+  )}
+</div>
+);
 }
