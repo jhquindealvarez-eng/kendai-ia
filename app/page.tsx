@@ -250,7 +250,12 @@ const handleAuthSuccess = () => {
     localStorage.setItem('kendai_auth_v1', 'true');
     setIsAuthenticated(true);
   };
-  useEffect(() => {
+ useEffect(() => {
+    const savedAuth = localStorage.getItem('kendai_auth_v1');
+    if (savedAuth === 'true') {
+      setIsAuthenticated(true);
+    }
+
     const browserLang = navigator.language.slice(0, 2).toLowerCase();
     if (browserLang === 'en' || browserLang === 'pt' || browserLang === 'es') {
       setLang(browserLang);
@@ -280,10 +285,6 @@ const handleAuthSuccess = () => {
       }
     }
     setActiveId(Date.now().toString());
-    const savedAuth = localStorage.getItem('kendai_auth_v1');
-    if (savedAuth === 'true') {
-      setIsAuthenticated(true);
-    }
   }, []);
 
   useEffect(() => {
