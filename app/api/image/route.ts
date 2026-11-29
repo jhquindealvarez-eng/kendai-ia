@@ -1,5 +1,40 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+async function fetchValidImage(url: string, timeoutMs: number): Promise<string | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      headers: {
+        Accept: 'image/*',
+        'User-Agent': 'Kendai-IA/1.0',
+      },
+      signal: controller.signal,
+      cache: 'no-store',
+    });
+
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.toLowerCase().startsWith('image/')) {
+      return null;
+    }
+
+    const arrayBuffer = await res.arrayBuffer();
+    if (!arrayBuffer.byteLength) {
+      return null;
+    }
+
+    const base64 = Buffer.from(arrayBuffer).toString('base64');
+    const mimeType = contentType.split(';')[0].trim() || 'image/jpeg';
+    return `data:${mimeType};base64,${base64}`;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => null);
@@ -13,55 +48,31 @@ export async function POST(req: NextRequest) {
     }
 
     const encodedPrompt = encodeURIComponent(prompt);
-    const seed = Math.floor(Math.random() * 1000000);
-    const url = `https://gen.pollinations.ai/image/${encodedPrompt}?width=1024&height=1024&seed=${seed}&nologo=true`;
+    const seed1 = Math.floor(Math.random() * 1000000);
+    const seed2 = Math.floor(Math.random() * 1000000);
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 25000);
+    const candidates = [
+      `https://gen.pollinations.ai/image/${encodedPrompt}?width=1024&height=1024&seed=${seed1}&nologo=true`,
+      `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1024&height=1024&seed=${seed2}&nologo=true`,
+    ];
 
-    let imgRes: Response;
-    try {
-      imgRes = await fetch(url, {
-        method: 'GET',
-        headers: {
-          Accept: 'image/*',
-          'User-Agent': 'Kendai-IA/1.0',
-        },
-        signal: controller.signal,
-        cache: 'no-store',
-      });
-    } finally {
-      clearTimeout(timeout);
+    for (const candidateUrl of candidates) {
+      const imageUrl = await fetchValidImage(candidateUrl, 18000);
+      if (imageUrl) {
+        return NextResponse.json({ imageUrl });
+      }
     }
 
-    const contentType = imgRes.headers.get('content-type') || '';
-
-    if (!imgRes.ok || !contentType.toLowerCase().startsWith('image/')) {
-      const textPreview = (await imgRes.text().catch(() => '')).slice(0, 180);
-      return NextResponse.json(
-        {
-          error: `El proveedor de imágenes devolvió una respuesta no válida (HTTP ${imgRes.status}). ${
-            textPreview.includes('<!DOCTYPE') ? 'Recibió HTML en lugar de imagen.' : textPreview
-          }`.trim(),
-        },
-        { status: 502 }
-      );
-    }
-
-    const arrayBuffer = await imgRes.arrayBuffer();
-    const base64 = Buffer.from(arrayBuffer).toString('base64');
-    const mimeType = contentType.split(';')[0].trim() || 'image/jpeg';
-    const imageUrl = `data:${mimeType};base64,${base64}`;
-
-    return NextResponse.json({ imageUrl });
+    return NextResponse.json(
+      {
+        error:
+          'Los proveedores gratuitos no devolvieron una imagen válida en este momento. Intenta de nuevo en unos segundos.',
+      },
+      { status: 502 }
+    );
   } catch (err) {
     const message =
-      err instanceof Error && err.name === 'AbortError'
-        ? 'La generación de imagen tardó demasiado y se agotó el tiempo de espera.'
-        : err instanceof Error
-        ? err.message
-        : 'Error inesperado al generar la imagen.';
-
+      err instanceof Error ? err.message : 'Error inesperado al generar la imagen.';
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
