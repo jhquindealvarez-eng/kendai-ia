@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, ChangeEvent } from 'react';
 import ReactMarkdown from 'react-markdown';
 import EmailAuthCard from '@/components/EmailAuthCard';
+
 type Lang = 'es' | 'en' | 'pt';
 type KendaiMode = 'general' | 'coder' | 'writer' | 'tutor' | 'image';
 
@@ -16,7 +17,8 @@ interface FileAttachment {
 interface Message {
   role: 'user' | 'assistant';
   text: string;
-  attachment?: FileAttachment;imageUrl?: string;
+  attachment?: FileAttachment;
+  imageUrl?: string;
 }
 
 interface ChatSession {
@@ -246,11 +248,13 @@ export default function KendaiHome() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
-const handleAuthSuccess = () => {
+
+  const handleAuthSuccess = () => {
     localStorage.setItem('kendai_auth_v1', 'true');
     setIsAuthenticated(true);
   };
- useEffect(() => {
+
+  useEffect(() => {
     const savedAuth = localStorage.getItem('kendai_auth_v1');
     if (savedAuth === 'true') {
       setIsAuthenticated(true);
@@ -290,7 +294,8 @@ const handleAuthSuccess = () => {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
-if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
+
+  if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
     return (
       <main className="min-h-screen flex items-center justify-center bg-neutral-950 text-white p-6">
         <div className="max-w-md w-full rounded-2xl border border-neutral-800 bg-neutral-900 p-8 text-center space-y-4">
@@ -304,7 +309,7 @@ if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
     );
   }
 
- if (!isAuthenticated) {
+  if (!isAuthenticated) {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center gap-5 bg-slate-950 text-white px-4 py-10">
         <img
@@ -319,7 +324,7 @@ if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
       </main>
     );
   }
-  }
+
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
     localStorage.setItem('kendai_user_profile_v1', JSON.stringify(userProfile));
@@ -579,45 +584,45 @@ if (process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true') {
             }
           : undefined,
       }));
-if (mode === 'image') {
-  try {
-    const res = await fetch('/api/image', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: textToSend }),
-    });
 
-    const data = await res.json();
+      if (mode === 'image') {
+        try {
+          const res = await fetch('/api/image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: textToSend }),
+          });
 
-    if (!res.ok || data.error) {
-      throw new Error(data.error || 'Error al generar la imagen');
-    }
+          const data = await res.json();
 
-    const assistantMessage = {
-      id: crypto.randomUUID(),
-      role: 'assistant' as const,
-      text: `Imagen generada para: "${textToSend}"`,
-      imageUrl: data.imageUrl,
-    };
+          if (!res.ok || data.error) {
+            throw new Error(data.error || 'Error al generar la imagen');
+          }
 
-    const finalMessages = [...updatedMessages, assistantMessage];
-    setMessages(finalMessages);
-    syncCurrentChat(finalMessages);
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err);
-    const errorMessage = {
-      id: crypto.randomUUID(),
-      role: 'assistant' as const,
-      text: `Aviso: No se pudo generar la imagen (${msg}).`,
-    };
-    const finalMessages = [...updatedMessages, errorMessage];
-    setMessages(finalMessages);
-    syncCurrentChat(finalMessages);
-  } finally {
-    setLoading(false);
-  }
-  return;
-}
+          const assistantMessage: Message = {
+            role: 'assistant',
+            text: `Imagen generada para: "${textToSend}"`,
+            imageUrl: data.imageUrl,
+          };
+
+          const finalMessages = [...updatedMessages, assistantMessage];
+          setMessages(finalMessages);
+          syncCurrentChat(finalMessages);
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          const errorMessage: Message = {
+            role: 'assistant',
+            text: `Aviso: No se pudo generar la imagen (${msg}).`,
+          };
+          const finalMessages = [...updatedMessages, errorMessage];
+          setMessages(finalMessages);
+          syncCurrentChat(finalMessages);
+        } finally {
+          setLoading(false);
+        }
+        return;
+      }
+
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -749,20 +754,19 @@ if (mode === 'image') {
             ))}
           </div>
 
-       <div className="p-3 space-y-0.5">
-          <div className="text-xs font-medium text-neutral-400">
-            {t.createdBy}
-          </div>
-          <div className="text-[11px] text-neutral-400">
-            Kendai AI · Global Edition
+          <div className="p-3 space-y-0.5">
+            <div className="text-xs font-medium text-neutral-400">
+              {t.createdBy}
+            </div>
+            <div className="text-[11px] text-neutral-400">
+              Kendai AI · Global Edition
+            </div>
           </div>
         </div>
-      </div>
-    </aside>
+      </aside>
 
-    {/* Área central de chat */}
-
-    <main className="flex-1 flex flex-col relative bg-white min-w-0">
+      {/* Área central de chat */}
+      <main className="flex-1 flex flex-col relative bg-white min-w-0">
         <header className="flex items-center justify-between px-6 py-4 border-b border-neutral-100 md:border-none">
           <div className="flex items-center gap-2">
             <span className="text-xl font-semibold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
@@ -857,12 +861,19 @@ if (mode === 'image') {
                           📄 {msg.attachment.name}
                         </div>
                       ))}
+                    {msg.imageUrl && (
+                      <img
+                        src={msg.imageUrl}
+                        alt={msg.text}
+                        className="max-h-96 rounded-xl border border-neutral-200 object-contain"
+                      />
+                    )}
                     {msg.role === 'assistant' ? (
                       <div className="space-y-2">
                         <div className="prose max-w-none prose-p:my-1.5 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-neutral-950 prose-code:bg-neutral-100 prose-code:text-neutral-900 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-pre:bg-neutral-900 prose-pre:text-neutral-100 prose-pre:p-3 prose-pre:rounded-xl prose-pre:overflow-x-auto">
                           <ReactMarkdown>{msg.text}</ReactMarkdown>
                         </div>
-                        
+
                         {msg.text && (
                           <div className="pt-1 flex flex-wrap items-center gap-3">
                             <button
@@ -896,335 +907,12 @@ if (mode === 'image') {
 
             {loading && (
               <div className="flex gap-4 items-center">
-                <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-xs font-bold text-white animate-pulse">
+                <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-tr from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-xs font-bold text-white shadow-xs">
                   K
                 </div>
-                <div className="text-sm text-neutral-500 animate-pulse">
-                  {t.thinking}
-                </div>
+                <span className="text-sm text-neutral-500 animate-pulse">{t.thinking}</span>
               </div>
             )}
             <div ref={bottomRef} />
           </div>
         </div>
-
-        <div className="p-4 bg-white">
-          <div className="max-w-3xl mx-auto space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <div className="flex items-center gap-1.5 flex-wrap">
-               {(['general', 'coder', 'writer', 'tutor', 'image'] as KendaiMode[]).map((m) => (
-                    <button key={m}
-                    onClick={() => setMode(m)}
-                    className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer border ${
-                      mode === m
-                        ? 'bg-neutral-900 text-white border-neutral-900'
-                        : 'bg-[#f8f9fa] text-neutral-600 border-neutral-200 hover:bg-neutral-100'
-                    }`}
-                  >
-                    {t.modes[m]}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setUseSearch((prev) => !prev)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer border flex items-center gap-1.5 ${
-                  useSearch
-                    ? 'bg-blue-50 text-blue-700 border-blue-300'
-                    : 'bg-[#f8f9fa] text-neutral-600 border-neutral-200 hover:bg-neutral-100'
-                }`}
-              >
-                <span>🌐</span> {t.webSearch}
-              </button>
-            </div>
-
-            {selectedFile && (
-              <div className="inline-flex items-center gap-2 bg-[#f8f9fa] border border-neutral-200 rounded-2xl p-2">
-                {selectedFile.previewUrl ? (
-                  <img
-                    src={selectedFile.previewUrl}
-                    alt="Preview"
-                    className="h-14 w-14 rounded-lg object-cover"
-                  />
-                ) : (
-                  <div className="px-3 py-2 text-xs text-neutral-700 flex items-center gap-2">
-                    📄 <span className="max-w-[200px] truncate">{selectedFile.name}</span>
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setSelectedFile(null)}
-                  className="text-xs text-neutral-400 hover:text-neutral-800 px-2 py-1 cursor-pointer"
-                >
-                  ✕
-                </button>
-              </div>
-            )}
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                sendMessage();
-              }}
-              className="flex items-center gap-2 bg-[#f8f9fa] border border-neutral-200 focus-within:border-blue-500 focus-within:bg-white rounded-full px-4 py-2.5 shadow-sm transition"
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*,application/pdf,text/plain"
-                onChange={handleFileSelect}
-                className="hidden"
-              />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="h-9 w-9 rounded-full hover:bg-neutral-200/70 flex items-center justify-center text-neutral-600 hover:text-neutral-900 transition cursor-pointer shrink-0"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
-                  />
-                </svg>
-              </button>
-
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder={isRecording ? t.listeningVoice : t.placeholder}
-                className="flex-1 bg-transparent outline-none text-neutral-900 placeholder-neutral-400 text-[15px]"
-              />
-
-              <button
-                type="button"
-                onClick={toggleVoiceInput}
-                className={`h-9 w-9 rounded-full flex items-center justify-center transition cursor-pointer shrink-0 ${
-                  isRecording
-                    ? 'bg-red-100 text-red-600 animate-pulse'
-                    : 'hover:bg-neutral-200/70 text-neutral-600 hover:text-neutral-900'
-                }`}
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"
-                  />
-                </svg>
-              </button>
-
-              <button
-                type="submit"
-                disabled={(!input.trim() && !selectedFile) || loading}
-                className="rounded-full bg-blue-600 hover:bg-blue-500 disabled:opacity-30 disabled:hover:bg-blue-600 text-white px-4 py-1.5 text-sm font-medium transition cursor-pointer"
-              >
-                {t.send}
-              </button>
-            </form>
-          </div>
-          <p className="text-center text-[11px] text-neutral-400 mt-2">
-            {t.disclaimer} • {t.createdBy}
-          </p>
-        </div>
-      </main>
-
-      {/* Panel derecho: Kendai Canvas (Vista previa y edición) */}
-      {canvasOpen && (
-        <section className="fixed inset-0 z-40 md:static md:w-[46%] lg:w-[44%] flex flex-col bg-[#f8f9fa] border-l border-neutral-200">
-          <div className="flex items-center justify-between px-4 py-3 bg-white border-b border-neutral-200">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-neutral-800">
-                {t.canvasTitle}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              {isHtmlCanvas && (
-                <div className="flex bg-neutral-100 p-0.5 rounded-lg border border-neutral-200 text-xs">
-                  <button
-                    onClick={() => setCanvasTab('preview')}
-                    className={`px-2.5 py-1 rounded-md cursor-pointer transition ${
-                      canvasTab === 'preview'
-                        ? 'bg-white text-neutral-900 font-medium shadow-2xs'
-                        : 'text-neutral-500'
-                    }`}
-                  >
-                    {t.previewTab}
-                  </button>
-                  <button
-                    onClick={() => setCanvasTab('edit')}
-                    className={`px-2.5 py-1 rounded-md cursor-pointer transition ${
-                      canvasTab === 'edit'
-                        ? 'bg-white text-neutral-900 font-medium shadow-2xs'
-                        : 'text-neutral-500'
-                    }`}
-                  >
-                    {t.editTab}
-                  </button>
-                </div>
-              )}
-
-              <button
-                onClick={handleDownloadCanvas}
-                className="text-xs bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg font-medium transition cursor-pointer"
-              >
-                ⬇ {t.downloadBtn}
-              </button>
-
-              <button
-                onClick={() => setCanvasOpen(false)}
-                className="text-neutral-500 hover:text-neutral-900 px-2 py-1 text-sm cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-          </div>
-
-          <div className="flex-1 overflow-hidden p-4">
-            {isHtmlCanvas && canvasTab === 'preview' ? (
-              <iframe
-                title="Kendai Live Preview"
-                srcDoc={canvasContent}
-                sandbox="allow-scripts"
-                className="w-full h-full bg-white rounded-xl border border-neutral-200 shadow-xs"
-              />
-            ) : (
-              <textarea
-                value={canvasContent}
-                onChange={(e) => setCanvasContent(e.target.value)}
-                className="w-full h-full bg-white rounded-xl border border-neutral-200 p-4 text-sm font-mono text-neutral-800 outline-none resize-none leading-relaxed"
-              />
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* Ventana Modal: Memoria de Usuario */}
-      {showProfileModal && (
-        <div className="fixed inset-0 z-50 bg-black/30 backdrop-blur-[1px] flex items-center justify-center p-4">
-          <form
-            onSubmit={handleSaveProfile}
-            className="w-full max-w-md bg-white rounded-2xl border border-neutral-200 shadow-xl p-6 space-y-4"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-semibold text-neutral-900">
-                  {t.profileTitle}
-                </h2>
-                <p className="text-xs text-neutral-500 mt-0.5">
-                  {t.profileSubtitle}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowProfileModal(false)}
-                className="text-neutral-400 hover:text-neutral-800 text-sm cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              <div>
-                <label className="block text-xs font-medium text-neutral-700 mb-1">
-                  {t.nameLabel}
-                </label>
-                <input
-                  type="text"
-                  value={userProfile.name}
-                  onChange={(e) =>
-                    setUserProfile({ ...userProfile, name: e.target.value })
-                  }
-                  placeholder="Ej. Quinde Alvarez"
-                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-neutral-700 mb-1">
-                  {t.roleLabel}
-                </label>
-                <input
-                  type="text"
-                  value={userProfile.role}
-                  onChange={(e) =>
-                    setUserProfile({ ...userProfile, role: e.target.value })
-                  }
-                  placeholder="Ej. Emprendedor, Desarrollador, Estudiante..."
-                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-neutral-700 mb-1">
-                  {t.countryLabel}
-                </label>
-                <input
-                  type="text"
-                  value={userProfile.country}
-                  onChange={(e) =>
-                    setUserProfile({ ...userProfile, country: e.target.value })
-                  }
-                  placeholder="Ej. Perú"
-                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-blue-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-neutral-700 mb-1">
-                  {t.notesLabel}
-                </label>
-                <textarea
-                  rows={2}
-                  value={userProfile.notes}
-                  onChange={(e) =>
-                    setUserProfile({ ...userProfile, notes: e.target.value })
-                  }
-                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-blue-500 resize-none"
-                />
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowProfileModal(false)}
-                className="px-4 py-2 rounded-full text-xs font-medium text-neutral-600 hover:bg-neutral-100 cursor-pointer"
-              >
-                Cancelar
-              </button>
-              <button
-                type="submit"
-                className="px-5 py-2 rounded-full text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white cursor-pointer"
-              >
-                {t.saveProfile}
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
-    </div>
-  );
-}
