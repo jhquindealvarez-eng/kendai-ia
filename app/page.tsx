@@ -893,7 +893,7 @@ if (!res.ok || data.error || !data.imageUrl) {
         </div>
       )}
 
-                {msg.text && (
+               {msg.text && (
                 <div className="pt-1 flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => handleCopy(msg.text, i)}
