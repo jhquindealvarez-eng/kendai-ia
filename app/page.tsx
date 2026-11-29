@@ -113,8 +113,10 @@ const UI_TEXT: Record<
     suggestions: [
       'Crea una landing page moderna en HTML para mi negocio',
       'Redacta un correo profesional en inglés para un cliente',
-      'Crea un plan de estudio de 7 días para aprender Python',
-      'Dame 5 ideas innovadoras de negocio digital global',
+      'Crea un plan de estudio de 7 días y rutina de organización',
+      'Dame un modelo de negocio y presupuesto inicial con supuestos',
+      'Explícame un concepto legal o redacta un modelo de carta formal',
+      'Crea un guion corto para TikTok y una estrategia para ganar seguidores',
     ],
   },
   en: {
@@ -158,8 +160,10 @@ const UI_TEXT: Record<
     suggestions: [
       'Create a modern HTML landing page for my business',
       'Draft a professional email to an international client',
-      'Create a 7-day study plan to learn Python',
-      'Give me 5 innovative global digital business ideas',
+      'Create a 7-day study plan and productivity routine',
+      'Give me a business model and sample budget with clear assumptions',
+      'Explain a legal concept or draft a formal letter template',
+      'Create a short TikTok script and audience growth strategy',
     ],
   },
   pt: {
@@ -203,8 +207,10 @@ const UI_TEXT: Record<
     suggestions: [
       'Crie uma landing page moderna em HTML para o meu negócio',
       'Escreva um e-mail profissional em inglês para um cliente',
-      'Crie um plano de estudos de 7 dias para aprender Python',
-      'Dê 5 ideias inovadoras de negócios digitais globais',
+      'Crie um plano de estudos de 7 dias e rotina de organização',
+      'Dê um modelo de negócio e orçamento inicial com premissas claras',
+      'Explique um conceito jurídico ou redija um modelo de carta formal',
+      'Crie um roteiro curto para o TikTok e estratégia para ganhar seguidores',
     ],
   },
 };
@@ -309,7 +315,7 @@ export default function KendaiHome() {
     );
   }
 
- if (!isAuthenticated) {
+  if (!isAuthenticated) {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center gap-5 bg-slate-950 text-white px-4 py-10">
         <EmailAuthCard />
@@ -317,8 +323,7 @@ export default function KendaiHome() {
         <p className="text-xs text-slate-400">{UI_TEXT[lang].createdBy}</p>
       </main>
     );
- }
-
+  }
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
@@ -900,280 +905,280 @@ export default function KendaiHome() {
               ))
             )}
 
-{loading && (
-          <div className="flex gap-3 items-center">
-            <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-tr from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">
-              K
-            </div>
-            <span className="text-sm text-neutral-500 animate-pulse">{t.thinking}</span>
+            {loading && (
+              <div className="flex gap-3 items-center">
+                <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-tr from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">
+                  K
+                </div>
+                <span className="text-sm text-neutral-500 animate-pulse">{t.thinking}</span>
+              </div>
+            )}
+
+            <div ref={bottomRef} />
           </div>
-        )}
+        </div>
 
-        <div ref={bottomRef} />
-      </div>
-    </div>
+        {/* Barra inferior de entrada */}
+        <div className="border-t border-neutral-100 bg-white px-4 py-3 md:px-6">
+          <div className="max-w-3xl mx-auto space-y-2.5">
+            {/* Selector de modo y búsqueda web */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(['general', 'coder', 'writer', 'tutor', 'image'] as KendaiMode[]).map(
+                  (m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setMode(m)}
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
+                        mode === m
+                          ? 'bg-neutral-900 text-white'
+                          : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                      }`}
+                    >
+                      {t.modes[m]}
+                    </button>
+                  )
+                )}
+              </div>
 
-    {/* Barra inferior de entrada */}
-    <div className="border-t border-neutral-100 bg-white px-4 py-3 md:px-6">
-      <div className="max-w-3xl mx-auto space-y-2.5">
-        {/* Selector de modo y búsqueda web */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {(['general', 'coder', 'writer', 'tutor', 'image'] as KendaiMode[]).map(
-              (m) => (
+              <button
+                type="button"
+                onClick={() => setUseSearch((prev) => !prev)}
+                className={`px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+                  useSearch
+                    ? 'bg-blue-50 text-blue-700 border-blue-200'
+                    : 'bg-white text-neutral-600 border-neutral-200 hover:bg-neutral-50'
+                }`}
+              >
+                🌐 {t.webSearch}
+              </button>
+            </div>
+
+            {/* Vista previa de archivo adjunto */}
+            {selectedFile && (
+              <div className="flex items-center justify-between bg-neutral-50 border border-neutral-200 rounded-xl px-3 py-2 text-xs text-neutral-700">
+                <span className="truncate pr-2">📎 {selectedFile.name}</span>
                 <button
-                  key={m}
                   type="button"
-                  onClick={() => setMode(m)}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
-                    mode === m
-                      ? 'bg-neutral-900 text-white'
-                      : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                  }`}
+                  onClick={() => setSelectedFile(null)}
+                  className="text-neutral-400 hover:text-red-600 font-semibold cursor-pointer"
                 >
-                  {t.modes[m]}
+                  ✕
                 </button>
-              )
+              </div>
+            )}
+
+            {/* Caja de texto + adjuntar + voz + enviar */}
+            <div className="flex items-end gap-2 bg-[#f8f9fa] border border-neutral-200 rounded-2xl px-3 py-2 focus-within:border-neutral-400 transition">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*,application/pdf,.txt,.md,.csv,.json"
+                onChange={handleFileSelect}
+                className="hidden"
+              />
+
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="p-2 text-neutral-500 hover:text-neutral-800 rounded-xl transition cursor-pointer"
+                title="Adjuntar archivo"
+              >
+                📎
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleVoiceInput}
+                className={`p-2 rounded-xl text-xs font-medium transition cursor-pointer ${
+                  isRecording
+                    ? 'bg-red-100 text-red-700 animate-pulse'
+                    : 'text-neutral-500 hover:text-neutral-800'
+                }`}
+                title="Dictar por voz"
+              >
+                {isRecording ? `🎙️ ${t.listeningVoice}` : '🎤'}
+              </button>
+
+              <textarea
+                rows={1}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                  }
+                }}
+                placeholder={t.placeholder}
+                className="flex-1 bg-transparent resize-none max-h-36 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none"
+              />
+
+              <button
+                type="button"
+                onClick={() => sendMessage()}
+                disabled={loading || (!input.trim() && !selectedFile)}
+                className="px-4 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 disabled:bg-neutral-300 text-white text-xs font-medium transition cursor-pointer disabled:cursor-not-allowed"
+              >
+                {t.send}
+              </button>
+            </div>
+
+            <p className="text-[11px] text-center text-neutral-400">{t.disclaimer}</p>
+          </div>
+        </div>
+      </main>
+
+      {/* Panel lateral Canvas */}
+      {canvasOpen && (
+        <aside className="w-full md:w-[45%] border-l border-neutral-200 bg-white flex flex-col">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200">
+            <span className="text-xs font-semibold text-neutral-800">{t.canvasTitle}</span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCanvasTab('edit')}
+                className={`px-2.5 py-1 rounded-lg text-xs ${
+                  canvasTab === 'edit'
+                    ? 'bg-neutral-900 text-white'
+                    : 'bg-neutral-100 text-neutral-600'
+                }`}
+              >
+                {t.editTab}
+              </button>
+              <button
+                type="button"
+                onClick={() => setCanvasTab('preview')}
+                className={`px-2.5 py-1 rounded-lg text-xs ${
+                  canvasTab === 'preview'
+                    ? 'bg-neutral-900 text-white'
+                    : 'bg-neutral-100 text-neutral-600'
+                }`}
+              >
+                {t.previewTab}
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadCanvas}
+                className="px-2.5 py-1 rounded-lg text-xs bg-blue-50 text-blue-700 hover:bg-blue-100"
+              >
+                {t.downloadBtn}
+              </button>
+              <button
+                type="button"
+                onClick={() => setCanvasOpen(false)}
+                className="px-2.5 py-1 text-xs text-neutral-500 hover:text-neutral-900 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-auto p-4">
+            {canvasTab === 'edit' ? (
+              <textarea
+                value={canvasContent}
+                onChange={(e) => setCanvasContent(e.target.value)}
+                className="w-full h-full min-h-[300px] font-mono text-xs text-neutral-800 bg-neutral-50 border border-neutral-200 rounded-xl p-3 outline-none"
+              />
+            ) : isHtmlCanvas ? (
+              <iframe
+                title="Kendai Canvas Preview"
+                srcDoc={canvasContent}
+                sandbox="allow-scripts"
+                className="w-full h-full min-h-[300px] border border-neutral-200 rounded-xl bg-white"
+              />
+            ) : (
+              <div className="prose max-w-none text-sm">
+                <ReactMarkdown>{canvasContent}</ReactMarkdown>
+              </div>
             )}
           </div>
+        </aside>
+      )}
 
-          <button
-            type="button"
-            onClick={() => setUseSearch((prev) => !prev)}
-            className={`px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
-              useSearch
-                ? 'bg-blue-50 text-blue-700 border-blue-200'
-                : 'bg-white text-neutral-600 border-neutral-200 hover:bg-neutral-50'
-            }`}
+      {/* Modal de Memoria de Usuario */}
+      {showProfileModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSaveProfile}
+            className="w-full max-w-md bg-white rounded-2xl border border-neutral-200 p-6 space-y-4 shadow-xl"
           >
-            🌐 {t.webSearch}
-          </button>
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-base font-semibold text-neutral-900">{t.profileTitle}</h2>
+                <p className="text-xs text-neutral-500">{t.profileSubtitle}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowProfileModal(false)}
+                className="text-neutral-400 hover:text-neutral-700 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="block font-medium text-neutral-700 mb-1">{t.nameLabel}</label>
+                <input
+                  type="text"
+                  value={userProfile.name}
+                  onChange={(e) => setUserProfile({ ...userProfile, name: e.target.value })}
+                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-neutral-900 outline-none focus:border-neutral-400"
+                />
+              </div>
+
+              <div>
+                <label className="block font-medium text-neutral-700 mb-1">{t.roleLabel}</label>
+                <input
+                  type="text"
+                  value={userProfile.role}
+                  onChange={(e) => setUserProfile({ ...userProfile, role: e.target.value })}
+                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-neutral-900 outline-none focus:border-neutral-400"
+                />
+              </div>
+
+              <div>
+                <label className="block font-medium text-neutral-700 mb-1">{t.countryLabel}</label>
+                <input
+                  type="text"
+                  value={userProfile.country}
+                  onChange={(e) => setUserProfile({ ...userProfile, country: e.target.value })}
+                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-neutral-900 outline-none focus:border-neutral-400"
+                />
+              </div>
+
+              <div>
+                <label className="block font-medium text-neutral-700 mb-1">{t.notesLabel}</label>
+                <textarea
+                  rows={3}
+                  value={userProfile.notes}
+                  onChange={(e) => setUserProfile({ ...userProfile, notes: e.target.value })}
+                  className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-neutral-900 outline-none focus:border-neutral-400 resize-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowProfileModal(false)}
+                className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-600 hover:bg-neutral-100 cursor-pointer"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-xl text-xs font-medium bg-neutral-900 text-white hover:bg-neutral-800 cursor-pointer"
+              >
+                {t.saveProfile}
+              </button>
+            </div>
+          </form>
         </div>
-
-        {/* Vista previa de archivo adjunto */}
-        {selectedFile && (
-          <div className="flex items-center justify-between bg-neutral-50 border border-neutral-200 rounded-xl px-3 py-2 text-xs text-neutral-700">
-            <span className="truncate pr-2">📎 {selectedFile.name}</span>
-            <button
-              type="button"
-              onClick={() => setSelectedFile(null)}
-              className="text-neutral-400 hover:text-red-600 font-semibold cursor-pointer"
-            >
-              ✕
-            </button>
-          </div>
-        )}
-
-        {/* Caja de texto + adjuntar + voz + enviar */}
-        <div className="flex items-end gap-2 bg-[#f8f9fa] border border-neutral-200 rounded-2xl px-3 py-2 focus-within:border-neutral-400 transition">
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*,application/pdf,.txt,.md,.csv,.json"
-            onChange={handleFileSelect}
-            className="hidden"
-          />
-
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="p-2 text-neutral-500 hover:text-neutral-800 rounded-xl transition cursor-pointer"
-            title="Adjuntar archivo"
-          >
-            📎
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleVoiceInput}
-            className={`p-2 rounded-xl text-xs font-medium transition cursor-pointer ${
-              isRecording
-                ? 'bg-red-100 text-red-700 animate-pulse'
-                : 'text-neutral-500 hover:text-neutral-800'
-            }`}
-            title="Dictar por voz"
-          >
-            {isRecording ? `🎙️ ${t.listeningVoice}` : '🎤'}
-          </button>
-
-          <textarea
-            rows={1}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
-              }
-            }}
-            placeholder={t.placeholder}
-            className="flex-1 bg-transparent resize-none max-h-36 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none"
-          />
-
-          <button
-            type="button"
-            onClick={() => sendMessage()}
-            disabled={loading || (!input.trim() && !selectedFile)}
-            className="px-4 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 disabled:bg-neutral-300 text-white text-xs font-medium transition cursor-pointer disabled:cursor-not-allowed"
-          >
-            {t.send}
-          </button>
-        </div>
-
-        <p className="text-[11px] text-center text-neutral-400">{t.disclaimer}</p>
-      </div>
+      )}
     </div>
-  </main>
-
-  {/* Panel lateral Canvas */}
-  {canvasOpen && (
-    <aside className="w-full md:w-[45%] border-l border-neutral-200 bg-white flex flex-col">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200">
-        <span className="text-xs font-semibold text-neutral-800">{t.canvasTitle}</span>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setCanvasTab('edit')}
-            className={`px-2.5 py-1 rounded-lg text-xs ${
-              canvasTab === 'edit'
-                ? 'bg-neutral-900 text-white'
-                : 'bg-neutral-100 text-neutral-600'
-            }`}
-          >
-            {t.editTab}
-          </button>
-          <button
-            type="button"
-            onClick={() => setCanvasTab('preview')}
-            className={`px-2.5 py-1 rounded-lg text-xs ${
-              canvasTab === 'preview'
-                ? 'bg-neutral-900 text-white'
-                : 'bg-neutral-100 text-neutral-600'
-            }`}
-          >
-            {t.previewTab}
-          </button>
-          <button
-            type="button"
-            onClick={handleDownloadCanvas}
-            className="px-2.5 py-1 rounded-lg text-xs bg-blue-50 text-blue-700 hover:bg-blue-100"
-          >
-            {t.downloadBtn}
-          </button>
-          <button
-            type="button"
-            onClick={() => setCanvasOpen(false)}
-            className="px-2.5 py-1 text-xs text-neutral-500 hover:text-neutral-900 cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <div className="flex-1 overflow-auto p-4">
-        {canvasTab === 'edit' ? (
-          <textarea
-            value={canvasContent}
-            onChange={(e) => setCanvasContent(e.target.value)}
-            className="w-full h-full min-h-[300px] font-mono text-xs text-neutral-800 bg-neutral-50 border border-neutral-200 rounded-xl p-3 outline-none"
-          />
-        ) : isHtmlCanvas ? (
-          <iframe
-            title="Kendai Canvas Preview"
-            srcDoc={canvasContent}
-            sandbox="allow-scripts"
-            className="w-full h-full min-h-[300px] border border-neutral-200 rounded-xl bg-white"
-          />
-        ) : (
-          <div className="prose max-w-none text-sm">
-            <ReactMarkdown>{canvasContent}</ReactMarkdown>
-          </div>
-        )}
-      </div>
-    </aside>
-  )}
-
-  {/* Modal de Memoria de Usuario */}
-  {showProfileModal && (
-    <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-      <form
-        onSubmit={handleSaveProfile}
-        className="w-full max-w-md bg-white rounded-2xl border border-neutral-200 p-6 space-y-4 shadow-xl"
-      >
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-semibold text-neutral-900">{t.profileTitle}</h2>
-            <p className="text-xs text-neutral-500">{t.profileSubtitle}</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowProfileModal(false)}
-            className="text-neutral-400 hover:text-neutral-700 cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div className="space-y-3 text-xs">
-          <div>
-            <label className="block font-medium text-neutral-700 mb-1">{t.nameLabel}</label>
-            <input
-              type="text"
-              value={userProfile.name}
-              onChange={(e) => setUserProfile({ ...userProfile, name: e.target.value })}
-              className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-neutral-900 outline-none focus:border-neutral-400"
-            />
-          </div>
-
-          <div>
-            <label className="block font-medium text-neutral-700 mb-1">{t.roleLabel}</label>
-            <input
-              type="text"
-              value={userProfile.role}
-              onChange={(e) => setUserProfile({ ...userProfile, role: e.target.value })}
-              className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-neutral-900 outline-none focus:border-neutral-400"
-            />
-          </div>
-
-          <div>
-            <label className="block font-medium text-neutral-700 mb-1">{t.countryLabel}</label>
-            <input
-              type="text"
-              value={userProfile.country}
-              onChange={(e) => setUserProfile({ ...userProfile, country: e.target.value })}
-              className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-neutral-900 outline-none focus:border-neutral-400"
-            />
-          </div>
-
-          <div>
-            <label className="block font-medium text-neutral-700 mb-1">{t.notesLabel}</label>
-            <textarea
-              rows={3}
-              value={userProfile.notes}
-              onChange={(e) => setUserProfile({ ...userProfile, notes: e.target.value })}
-              className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-neutral-900 outline-none focus:border-neutral-400 resize-none"
-            />
-          </div>
-        </div>
-
-        <div className="flex justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onClick={() => setShowProfileModal(false)}
-            className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-600 hover:bg-neutral-100 cursor-pointer"
-          >
-            Cancelar
-          </button>
-          <button
-            type="submit"
-            className="px-4 py-2 rounded-xl text-xs font-medium bg-neutral-900 text-white hover:bg-neutral-800 cursor-pointer"
-          >
-            {t.saveProfile}
-          </button>
-        </div>
-      </form>
-    </div>
-  )}
-</div>
-);
+  );
 }
