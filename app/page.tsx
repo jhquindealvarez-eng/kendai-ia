@@ -972,8 +972,9 @@ if (!res.ok || data.error || !data.imageUrl) {
                             >
                               📊 Descargar hoja
                               </button>
-                        </div>
-             
+                        <</button>
+                </div>
+              )}
 
               {msg.role === 'user' && msg.text && <div>{msg.text}</div>}
             </div>
