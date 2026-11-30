@@ -975,7 +975,7 @@ if (!res.ok || data.error || !data.imageUrl) {
                           </div>
                         )}
                       </div>
-                    )}
+                 
 
                     {msg.role === 'user' && msg.text && <div>{msg.text}</div>}
                   </div>
