@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, ChangeEvent } from 'react';
 import remarkGfm from 'remark-gfm';
+import remarkGfm from 'remark-gfm';
 import EmailAuthCard from '@/components/EmailAuthCard';
 
 type Lang = 'es' | 'en' | 'pt';
