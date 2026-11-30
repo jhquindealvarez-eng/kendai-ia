@@ -971,7 +971,7 @@ if (!res.ok || data.error || !data.imageUrl) {
                               className="text-[11px] text-emerald-700 hover:text-emerald-900 font-medium transition cursor-pointer"
                             >
                               📊 Descargar hoja
-                            </button>
+                              </button>
                         </div>
              
 
