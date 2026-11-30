@@ -221,6 +221,9 @@ function extractHtmlIfPresent(text: string): string | null {
   if (text.includes('<!DOCTYPE html>') || text.includes('<html')) return text;
   return null;
 }
+function normalizeMarkdownTables(text: string): string {
+  return text.replace(/\|\s*\|\s*(?=\|)/g, '|\n');
+}
 
 export default function KendaiHome() {
   const [lang, setLang] = useState<Lang>('es');
@@ -914,10 +917,32 @@ if (!res.ok || data.error || !data.imageUrl) {
                     )}
 
                     {msg.role === 'assistant' && !msg.imageUrl && (
-                      <div className="space-y-2">
-                        <div className="prose max-w-none prose-p:my-1.5 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-neutral-950 prose-code:bg-neutral-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-neutral-900">
-                          <ReactMarkdown>{msg.text}</ReactMarkdown>
-                        </div>
+                      <div className="prose max-w-none prose-p:my-1.5 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-neutral-950 prose-code:bg-neutral-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-neutral-900">
+  <ReactMarkdown
+    remarkPlugins={[remarkGfm]}
+    components={{
+      table: ({ ...props }) => (
+        <div className="overflow-x-auto my-3">
+          <table className="w-full border-collapse text-sm" {...props} />
+        </div>
+      ),
+      th: ({ ...props }) => (
+        <th
+          className="border border-neutral-300 bg-neutral-100 px-3 py-2 text-left font-semibold text-neutral-900"
+          {...props}
+        />
+      ),
+      td: ({ ...props }) => (
+        <td
+          className="border border-neutral-200 px-3 py-2 align-top text-neutral-800"
+          {...props}
+        />
+      ),
+    }}
+  >
+    {normalizeMarkdownTables(msg.text)}
+  </ReactMarkdown>
+</div>>
 
                         {msg.text && (
                           <div className="pt-1 flex flex-wrap items-center gap-3">
