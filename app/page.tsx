@@ -917,7 +917,7 @@ if (!res.ok || data.error || !data.imageUrl) {
                     )}
 
                     {msg.role === 'assistant' && !msg.imageUrl && (
-                      <div className="prose max-w-none prose-p:my-1.5 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-neutral-950 prose-code:bg-neutral-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-neutral-900">
+                     <div className="prose max-w-none prose-p:my-1.5 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-neutral-950 prose-code:bg-neutral-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-neutral-900">
   <ReactMarkdown
     remarkPlugins={[remarkGfm]}
     components={{
@@ -942,7 +942,7 @@ if (!res.ok || data.error || !data.imageUrl) {
   >
     {normalizeMarkdownTables(msg.text)}
   </ReactMarkdown>
-</div>>
+</div>
 
                         {msg.text && (
                           <div className="pt-1 flex flex-wrap items-center gap-3">
