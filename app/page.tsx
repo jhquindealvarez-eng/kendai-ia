@@ -972,16 +972,14 @@ if (!res.ok || data.error || !data.imageUrl) {
                             >
                               📊 Descargar hoja
                             </button>
-                          </div>
-                        )}
-                      </div>
-                 
+                        </div>
+              </div>
 
-                    {msg.role === 'user' && msg.text && <div>{msg.text}</div>}
-                  </div>
-                </div>
-              ))
-            )}
+              {msg.role === 'user' && msg.text && <div>{msg.text}</div>}
+            </div>
+          </div>
+        ))
+      )}
             {loading && (
               <div className="flex gap-3 items-center">
                 <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-tr from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">
