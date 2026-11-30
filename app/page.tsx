@@ -950,7 +950,7 @@ if (!res.ok || data.error || !data.imageUrl) {
               )}
             </div>
           </div>
-            </div>    
+           </div>  
         ))}
             {loading && (
               <div className="flex gap-3 items-center">
