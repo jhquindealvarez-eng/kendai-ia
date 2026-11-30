@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, ChangeEvent } from 'react';
-import remarkGfm from 'remark-gfm';
+import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import EmailAuthCard from '@/components/EmailAuthCard';
 
