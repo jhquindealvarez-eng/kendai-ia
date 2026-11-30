@@ -867,7 +867,7 @@ if (!res.ok || data.error || !data.imageUrl) {
                   ))}
                 </div>
               </div>
-            ) : (
+) : (
               messages.map((msg, i) => (
                 <div
                   key={i}
@@ -899,59 +899,66 @@ if (!res.ok || data.error || !data.imageUrl) {
                           📄 {msg.attachment.name}
                         </div>
                       ))}
+
                     {msg.imageUrl && (
-        <div className="my-2 space-y-2">
-          <img
-            src={msg.imageUrl}
-            alt={msg.text || 'Imagen generada por Kendai'}
-            className="w-full max-w-lg rounded-2xl border border-neutral-200 object-cover shadow-sm"
-          />
-          <p className="text-sm text-neutral-700">
-            ¡Aquí tienes tu imagen generada con Kendai!
-          </p>
-        </div>
-      )}
+                      <div className="my-2 space-y-2">
+                        <img
+                          src={msg.imageUrl}
+                          alt={msg.text || 'Imagen generada por Kendai'}
+                          className="w-full max-w-lg rounded-2xl border border-neutral-200 object-cover shadow-sm"
+                        />
+                        <p className="text-sm text-neutral-700">
+                          ¡Aquí tienes tu imagen generada con Kendai!
+                        </p>
+                      </div>
+                    )}
 
-      {msg.role === 'assistant' && !msg.imageUrl && (
-        <div className="space-y-2">
-          <div className="prose max-w-none prose-p:my-1.5 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-neutral-950 prose-code:bg-neutral-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-neutral-900">
-            <ReactMarkdown>{msg.text}</ReactMarkdown>
-          </div>
-        </div>
-      )}
+                    {msg.role === 'assistant' && !msg.imageUrl && (
+                      <div className="space-y-2">
+                        <div className="prose max-w-none prose-p:my-1.5 prose-ul:my-2 prose-ol:my-2 prose-li:my-0.5 prose-strong:text-neutral-950 prose-code:bg-neutral-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-neutral-900">
+                          <ReactMarkdown>{msg.text}</ReactMarkdown>
+                        </div>
 
-             {msg.text && (
-                <div className="pt-1 flex flex-wrap items-center gap-3">
-                  <button
-                    onClick={() => handleCopy(msg.text, i)}
-                    className="text-[11px] text-neutral-400 hover:text-neutral-700 transition cursor-pointer"
-                  >
-                    {copiedIndex === i ? `✓ ${t.copied}` : t.copy}
-                  </button>
-                  <button
-                    onClick={() => handleSpeak(msg.text, i)}
-                    className="text-[11px] text-neutral-400 hover:text-neutral-700 transition cursor-pointer"
-                  >
-                    {speakingIndex === i ? `■ ${t.stop}` : `🔊 ${t.listen}`}
-                  </button>
-                  <button
-                    onClick={() => handleOpenCanvas(msg.text)}
-                    className="text-[11px] text-blue-600 hover:text-blue-800 font-medium transition cursor-pointer"
-                  >
-                    📝 {t.openCanvas}
-                  </button>
-                  <button
-                onClick={() => handleDownloadSheet(msg.text, i)}
-                className="text-[11px] text-emerald-700 hover:text-emerald-900 font-medium transition cursor-pointer"
-              >
-                📊 Descargar hoja
-              </button>
-              </div>
-              )}
-            </div>
-          </div>
-           
-        ))}
+                        {msg.text && (
+                          <div className="pt-1 flex flex-wrap items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(msg.text, i)}
+                              className="text-[11px] text-neutral-400 hover:text-neutral-700 transition cursor-pointer"
+                            >
+                              {copiedIndex === i ? `✓ ${t.copied}` : t.copy}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleSpeak(msg.text, i)}
+                              className="text-[11px] text-neutral-400 hover:text-neutral-700 transition cursor-pointer"
+                            >
+                              {speakingIndex === i ? `■ ${t.stop}` : `🔊 ${t.listen}`}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenCanvas(msg.text)}
+                              className="text-[11px] text-blue-600 hover:text-blue-800 font-medium transition cursor-pointer"
+                            >
+                              📝 {t.openCanvas}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDownloadSheet(msg.text, i)}
+                              className="text-[11px] text-emerald-700 hover:text-emerald-900 font-medium transition cursor-pointer"
+                            >
+                              📊 Descargar hoja
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {msg.role === 'user' && msg.text && <div>{msg.text}</div>}
+                  </div>
+                </div>
+              ))
+            )}
             {loading && (
               <div className="flex gap-3 items-center">
                 <div className="h-8 w-8 shrink-0 rounded-full bg-gradient-to-tr from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center text-xs font-bold text-white shadow-sm">
