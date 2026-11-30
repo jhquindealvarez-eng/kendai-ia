@@ -230,7 +230,7 @@ export default function KendaiHome() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeId, setActiveId] = useState<string>('');
-  const [, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [selectedFile, setSelectedFile] = useState<FileAttachment | null>(null);
   const [loading, setLoading] = useState(false);
