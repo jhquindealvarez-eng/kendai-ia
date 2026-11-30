@@ -972,7 +972,7 @@ if (!res.ok || data.error || !data.imageUrl) {
                             >
                               📊 Descargar hoja
                               </button>
-                        <</button>
+                    
                 </div>
               )}
 
