@@ -555,6 +555,33 @@ export default function KendaiHome() {
     setSpeakingIndex(index);
     window.speechSynthesis.speak(utterance);
   };
+ const handleDownloadSheet = async (text: string, index: number) => {
+    try {
+      const res = await fetch("/api/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          format: "csv",
+          title: `kendai-reporte-${index + 1}`,
+          content: text,
+        }),
+      });
+
+      if (!res.ok) return;
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `kendai-reporte-${index + 1}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Error al descargar:", err);
+    }
+  }; 
 
   const sendMessage = async (customPrompt?: string) => {
     const textToSend = (customPrompt ?? input).trim();
@@ -913,6 +940,12 @@ if (!res.ok || data.error || !data.imageUrl) {
                   >
                     📝 {t.openCanvas}
                   </button>
+                  <button
+                onClick={() => handleDownloadSheet(msg.text, i)}
+                className="text-[11px] text-emerald-700 hover:text-emerald-900 font-medium transition cursor-pointer"
+              >
+                📊 Descargar hoja
+              </button>
                 </div>
               )}
             </div>
